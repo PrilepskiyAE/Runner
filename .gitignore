@@ -1,0 +1,59 @@
+# ==========================================
+# JetBrains Rider
+# ==========================================
+.idea/
+*.sln.DotSettings
+*.sln.DotSettings.user
+*.DotSettings.user
+_ReSharper*/
+*.resharper
+*.resharper.user
+.fleet/
+
+# ==========================================
+# Visual Studio
+# ==========================================
+.vs/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Локальные сборки, кэш Roslyn и тестов
+Debug/
+DebugPublic/
+Release/
+Releases/
+x64/
+x86/
+[Aa]rms/
+[Aa]rm64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio Code (на всякий случай)
+.vscode/
+
+# Профилировщики, тестовые отчеты и диагностика
+*.DotSettings
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+TestResults/
+*.coverage
+*.coveragexml
+*.vsmdi
+*.testsettings
