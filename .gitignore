@@ -1,59 +1,71 @@
 # ==========================================
+# Unity
+# ==========================================
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# .meta ОБЯЗАТЕЛЬНЫ для Unity. Строка ниже означает:
+# «не игнорировать *.meta, если сам ассет тоже в репозитории».
+!/[Aa]ssets/**/*.meta
+
+# Опционально: плагин Asset Store Tools
+#/[Aa]ssets/AssetStoreTools*
+
+
+# ==========================================
 # JetBrains Rider
 # ==========================================
 .idea/
-*.sln.DotSettings
-*.sln.DotSettings.user
 *.DotSettings.user
-_ReSharper*/
-*.resharper
-*.resharper.user
-.fleet/
+
+# Иногда IDE создаёт плагины прямо в Assets
+/[Aa]ssets/Plugins/Editor/JetBrains*
+
 
 # ==========================================
 # Visual Studio
 # ==========================================
 .vs/
-*.csproj
-*.unityproj
-*.sln
 *.suo
 *.user
 *.userprefs
 *.pidb
-*.booproj
 *.svd
-*.pdb
-*.mdb
 *.opendb
 *.VC.db
 
-# Локальные сборки, кэш Roslyn и тестов
-Debug/
-DebugPublic/
-Release/
-Releases/
+[Dd]ebug/
+[Rr]elease/
 x64/
 x86/
-[Aa]rms/
-[Aa]rm64/
-bld/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
 [Bb]in/
-[Oo]bj/
-[Ll]og/
-[Ll]ogs/
 
-# Visual Studio Code (на всякий случай)
+# Эти файлы можно перегенерировать.
+# Если в вашей команде принято коммитить .sln — уберите соответствующие строки.
+*.sln
+*.csproj
+
+
+# ==========================================
+# VS Code
+# ==========================================
 .vscode/
 
-# Профилировщики, тестовые отчеты и диагностика
-*.DotSettings
-*.suo
-*.user
-*.userosscache
-*.sln.docstates
-TestResults/
-*.coverage
-*.coveragexml
-*.vsmdi
-*.testsettings
+# Опционально: если есть общий файл рабочего пространства для команды
+# *.code-workspace
+
+
+# ==========================================
+# Остальное
+# ==========================================
+*.unitypackage
+.DS_Store
