@@ -33,5 +33,6 @@ public class JumpingState : IPlayerState
 
     public void Exit()
     {
+        
     }
 }

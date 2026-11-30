@@ -6,7 +6,7 @@ public class PlayerController : MonoBehaviour
 {
     [Header("Физика")]
     [SerializeField] private float _jumpForce = 650f;
-    [SerializeField] private float _gravityModifier = 1.5f;
+    [SerializeField] private float _gravityModifier = 2f;
 
     [Header("Звуки")]
     [SerializeField] private AudioClip _jumpSound;
@@ -76,10 +76,15 @@ public class PlayerController : MonoBehaviour
             _dirtParticle.Stop();
     }
 
+    public void RunAnimationActive()
+    {
+        _anim.SetTrigger("Run_trig");
+    }
+
     public void PerformDeath()
     {
         _anim.SetBool("Death_b", true);
-        _anim.SetInteger("DeathType_int", 1);
+       // _anim.SetInteger("DeathType_int", 1);
 
         if (_explosionParticle != null)
             _explosionParticle.Play();

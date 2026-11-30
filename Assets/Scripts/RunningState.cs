@@ -11,6 +11,7 @@ public class RunningState : IPlayerState
 
     public void Enter()
     {
+        player.RunAnimationActive();
         player.SetRunningEffectsActive(true);
     }
 
