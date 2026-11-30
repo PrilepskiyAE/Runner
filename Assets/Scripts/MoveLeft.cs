@@ -1,17 +1,21 @@
 using UnityEngine;
+using static UnityEngine.Rendering.VolumeComponent;
+using VContainer;
 
 public class MoveLeft : MonoBehaviour
 {
     [SerializeField] private float _speed = 10f;
-    [SerializeField] private PlayerController _playerController;
+    private PlayerController _playerController;
 
     private bool _isMoving = true;
-    private void Awake()
+
+
+    [Inject]
+    public void Construct(PlayerController playerController)
     {
-        if (_playerController == null)
-        {
-            _playerController = FindFirstObjectByType<PlayerController>();
-        }
+        Debug.Log(playerController);
+        _playerController = playerController;
+
     }
 
     private void OnEnable()

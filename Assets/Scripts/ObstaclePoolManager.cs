@@ -1,6 +1,8 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Pool;
+using VContainer;
+using VContainer.Unity;
 
 public class ObstaclePoolManager : MonoBehaviour
 {
@@ -14,19 +16,25 @@ public class ObstaclePoolManager : MonoBehaviour
     [SerializeField] private int _defaultCapacity = 5;
     [SerializeField] private int _maxPoolSize = 10;
 
-    [Header("Ñâÿçè")]
-    [SerializeField] private PlayerController _playerController;
+    private PlayerController _playerController;
 
     private IObjectPool<Obstacle> _pool;
     private Coroutine _spawnCoroutine;
+    private IObjectResolver _container; 
+    private bool _isSpawning = true;
+
+    [Inject]
+    public void Construct(PlayerController playerController, IObjectResolver container) // <- ÄÎÁÀÂËÅÍ êîíòåéíåð
+    {
+        _playerController = playerController;
+        _container = container;
+
+        SubscribeToDeath();    
+    }
 
     private void Awake()
     {
-        if (_playerController == null)
-        {
-            _playerController = FindFirstObjectByType<PlayerController>();
-        }
-
+      
         _pool = new ObjectPool<Obstacle>(
             createFunc: CreateObstacle,
             actionOnGet: OnGetObstacle,
@@ -40,18 +48,17 @@ public class ObstaclePoolManager : MonoBehaviour
 
     private void OnEnable()
     {
-        if (_playerController != null)
-        {
-            _playerController.OnDied += StopSpawning;
-        }
+        SubscribeToDeath();
     }
 
     private void OnDisable()
     {
-        if (_playerController != null)
-        {
-            _playerController.OnDied -= StopSpawning;
-        }
+        UnsubscribeFromDeath();
+    }
+    private void OnDestroy() 
+    {
+        UnsubscribeFromDeath();
+        _pool?.Clear();
     }
 
     private void Start()
@@ -62,7 +69,7 @@ public class ObstaclePoolManager : MonoBehaviour
 
     private Obstacle CreateObstacle()
     {
-        Obstacle obstacle = Instantiate(_obstaclePrefab, transform);
+        Obstacle obstacle = _container.Instantiate(_obstaclePrefab, transform);
         obstacle.Init(ReturnObstacleToPool);
         return obstacle;
     }
@@ -80,7 +87,10 @@ public class ObstaclePoolManager : MonoBehaviour
 
     private void OnDestroyObstacle(Obstacle obstacle)
     {
-        Destroy(obstacle.gameObject);
+        if (obstacle != null)
+        {
+            Destroy(obstacle.gameObject);
+        }
     }
 
     public void ReturnObstacleToPool(Obstacle obstacle)
@@ -94,7 +104,7 @@ public class ObstaclePoolManager : MonoBehaviour
     {
         yield return new WaitForSeconds(1.0f);
 
-        while (true)
+        while (_isSpawning)
         {
             _pool.Get();
 
@@ -105,10 +115,30 @@ public class ObstaclePoolManager : MonoBehaviour
 
     private void StopSpawning()
     {
+        _isSpawning = false;
         if (_spawnCoroutine != null)
         {
             StopCoroutine(_spawnCoroutine);
             _spawnCoroutine = null;
         }
     }
+
+    private void SubscribeToDeath()
+    {
+        if (_playerController != null)
+        {
+            _playerController.OnDied -= StopSpawning;
+            _playerController.OnDied += StopSpawning;
+        }
+    }
+
+    private void UnsubscribeFromDeath()
+    {
+        if (_playerController != null)
+        {
+            _playerController.OnDied -= StopSpawning;
+        }
+    }
+
+
 }
