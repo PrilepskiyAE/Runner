@@ -1219,7 +1219,7 @@ ParticleSystem:
     speedModifier:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 2
+      scalar: 10
       minScalar: 1
       maxCurve:
         serializedVersion: 2

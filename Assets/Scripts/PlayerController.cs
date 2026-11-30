@@ -68,12 +68,17 @@ public class PlayerController : MonoBehaviour
 
     public void SetRunningEffectsActive(bool isActive)
     {
+      
         if (_dirtParticle == null) return;
-
         if (isActive)
+           {
             _dirtParticle.Play();
+        }
         else
-            _dirtParticle.Stop();
+        {
+            _dirtParticle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+            
     }
 
     public void RunAnimationActive()
@@ -83,11 +88,15 @@ public class PlayerController : MonoBehaviour
 
     public void PerformDeath()
     {
+       
         _anim.SetBool("Death_b", true);
-       // _anim.SetInteger("DeathType_int", 1);
 
         if (_explosionParticle != null)
+        {
             _explosionParticle.Play();
+            
+        }
+           
 
         if (_crashSound != null)
             _audioSource.PlayOneShot(_crashSound);
