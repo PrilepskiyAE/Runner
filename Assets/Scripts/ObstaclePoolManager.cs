@@ -24,7 +24,7 @@ public class ObstaclePoolManager : MonoBehaviour
     private bool _isSpawning = true;
 
     [Inject]
-    public void Construct(PlayerController playerController, IObjectResolver container) // <- ÄÎÁÀÂËÅÍ êîíòåéíåð
+    public void Construct(PlayerController playerController, IObjectResolver container)
     {
         _playerController = playerController;
         _container = container;
