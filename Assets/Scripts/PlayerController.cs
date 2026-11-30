@@ -15,6 +15,7 @@ public class PlayerController : MonoBehaviour
     [Header("Ёффекты")]
     [SerializeField] private ParticleSystem _dirtParticle;
     [SerializeField] private ParticleSystem _explosionParticle;
+    public bool IsDead { get; private set; }
 
     private Rigidbody _rb;
     private Animator _anim;
@@ -88,7 +89,8 @@ public class PlayerController : MonoBehaviour
 
     public void PerformDeath()
     {
-       
+        if (IsDead) return;
+        IsDead = true;
         _anim.SetBool("Death_b", true);
 
         if (_explosionParticle != null)
