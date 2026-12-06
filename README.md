@@ -97,4 +97,7 @@ Assets/
 ```
 
 ---
-
+![Скриншот игры](Assets/Screens/screen1.jpg)
+---
+![Скриншот игры](Assets/Screens/screen2.jpg)
+---
